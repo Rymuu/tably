@@ -179,7 +179,7 @@ export default function Orders() {
     { key: "id", title: "Commande", flex: 2, render: (o) => `#${o.id.slice(0, 8)}` },
     { key: "customer", title: "Client", flex: 2, render: (o) => customerName(o.customerId) },
     { key: "date", title: "Date", flex: 2, render: (o) => formatDate(o.createdAt) },
-    { key: "status", title: "Statut", render: (o) => <Badge label={STATUS_LABEL[o.status] ?? o.status} tone={STATUS_TONE[o.status] ?? "neutral"} /> },
+    { key: "status", title: "Statut", flex: 1.7, render: (o) => <Badge label={STATUS_LABEL[o.status] ?? o.status} tone={STATUS_TONE[o.status] ?? "neutral"} /> },
     { key: "total", title: "Total", align: "right", render: (o) => euros(o.totalCents ?? 0) },
   ];
 

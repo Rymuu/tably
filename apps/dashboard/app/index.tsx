@@ -143,7 +143,7 @@ export default function Home() {
 
   const columns: Column<OrderLike>[] = [
     { key: "id", title: "Commande", flex: 2, render: (o) => `#${o.id.slice(0, 8)}` },
-    { key: "status", title: "Statut", render: (o) => <Badge label={STATUS_LABEL[o.status] ?? o.status} tone={STATUS_TONE[o.status] ?? "neutral"} /> },
+    { key: "status", title: "Statut", flex: 2, render: (o) => <Badge label={STATUS_LABEL[o.status] ?? o.status} tone={STATUS_TONE[o.status] ?? "neutral"} /> },
     { key: "total", title: "Total", align: "right", render: (o) => euros(o.totalCents ?? 0) },
   ];
 
@@ -235,8 +235,8 @@ const styles = StyleSheet.create({
   content: { gap: spacing["2xl"], maxWidth: 1200, width: "100%", marginHorizontal: "auto" },
   header: { gap: spacing.xs },
   kpiGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.lg },
-  kpiCard: { flex: 1, minWidth: 200 },
-  kpiRow: { flexDirection: "row", alignItems: "center", gap: spacing.lg },
+  kpiCard: { flex: 1, minWidth: 215 },
+  kpiRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   kpiIcon: { width: 44, height: 44, borderRadius: radius.md, alignItems: "center", justifyContent: "center" },
   kpiText: { gap: 2 },
   mainGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.lg, alignItems: "flex-start" },

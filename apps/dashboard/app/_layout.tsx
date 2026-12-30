@@ -7,7 +7,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Text, ToastProvider, colors, spacing, radius, shadows } from "@tably/shared";
 import { Sidebar } from "../components/Sidebar";
 
-const BREAKPOINT = 640;
+// En dessous, la barre latérale laisserait trop peu de place au contenu
+const BREAKPOINT = 900;
 
 export default function RootLayout() {
   const [queryClient] = useState(() => new QueryClient());

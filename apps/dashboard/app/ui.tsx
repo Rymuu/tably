@@ -16,6 +16,7 @@ import {
   Table,
   type Column,
   useToast,
+  useResponsive,
 } from "@tably/shared";
 
 function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
@@ -73,6 +74,7 @@ export default function UILibrary() {
   const [selectEmpty, setSelectEmpty] = useState<string>();
   const [inputVal, setInputVal] = useState("");
   const toast = useToast();
+  const { pagePadding } = useResponsive();
 
   const demoData: DemoRow[] = [
     { id: "1", name: "Marie Dupont", status: "completed", total: "24,00 €" },
@@ -91,7 +93,7 @@ export default function UILibrary() {
   ];
 
   return (
-    <ScrollView style={styles.page} contentContainerStyle={styles.content}>
+    <ScrollView style={styles.page} contentContainerStyle={[styles.content, { padding: pagePadding }]}>
       <View style={styles.pageHeader}>
         <Text variant="display">Design System</Text>
         <Text variant="body" tone="muted">Tokens et composants réutilisables — Tably.</Text>
@@ -319,14 +321,14 @@ export default function UILibrary() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
-  content: { padding: spacing["3xl"], gap: spacing["3xl"], maxWidth: 960, width: "100%", alignSelf: "center" },
+  content: { gap: spacing["3xl"], maxWidth: 960, width: "100%", alignSelf: "center" },
   pageHeader: { gap: spacing.xs },
   section: { gap: spacing.md },
   sectionHeader: { gap: spacing.xs },
   sectionBody: { gap: spacing.lg },
   row: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md, alignItems: "center" },
   wrapRow: { flexDirection: "row", flexWrap: "wrap", gap: spacing["2xl"] },
-  // Deux colonnes séparées par une simple ligne verticale (pas de cadre)
+  // Deux colonnes, l'une sous l'autre quand la place manque
   dividedRow: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -334,18 +336,18 @@ const styles = StyleSheet.create({
   },
   dividedCol: {
     flex: 1,
-    minWidth: 240,
+    flexBasis: 360,
+    minWidth: 0,
     gap: spacing.sm,
-    paddingRight: spacing["2xl"],
-    borderRightWidth: 1,
-    borderRightColor: colors.border,
+    paddingRight: spacing.lg,
   },
   dividedColLast: {
     flex: 1,
-    minWidth: 240,
+    flexBasis: 240,
+    minWidth: 0,
     gap: spacing.sm,
   },
-  subBlock: { gap: spacing.sm },
+  subBlock: { gap: spacing.sm, flexShrink: 1 },
   cardDemo: { width: 180 },
   swatchWrap: { gap: 2, width: 88 },
   swatch: { height: 52, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border },
@@ -362,8 +364,8 @@ const styles = StyleSheet.create({
   radiusBox: { width: 56, height: 56, backgroundColor: colors.primaryLight, borderWidth: 1, borderColor: colors.primary },
   skeletonCard: { gap: spacing.sm, width: 220, padding: spacing.lg, backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border },
   btnGrid: { gap: spacing.md },
-  btnGridRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
-  btnRowLabel: { width: 36 },
-  btnCell: { width: 120, alignItems: "flex-start" },
+  btnGridRow: { flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  btnRowLabel: { width: 24 },
+  btnCell: { flex: 1, alignItems: "flex-start" },
   btnWrap: { alignSelf: "flex-start" },
 });
