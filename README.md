@@ -5,6 +5,10 @@ tableau de bord (KPIs, graphiques, plats populaires), commandes (liste, filtres,
 recherche, détail, changement de statut, création), clients (CRM), menu (CRUD avec
 images et disponibilité) et réglages (service, temps de préparation, horaires).
 
+**Démo en ligne : https://rymuu.github.io/tably/** — le front seul, avec des
+données inventées gardées dans le navigateur (`apps/dashboard/lib/demo.ts`
+répond à la place de l'API, avec les mêmes règles).
+
 Monorepo **pnpm + Turborepo** : front Expo / React Native Web, API Hono sur
 Cloudflare Workers, PostgreSQL via Drizzle, et un client typé généré par Orval.
 

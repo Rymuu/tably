@@ -191,10 +191,10 @@ export default function CRM() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
-  content: { gap: spacing["2xl"], maxWidth: 1100, minWidth: 680, width: "100%", marginHorizontal: "auto" },
+  content: { gap: spacing["2xl"], maxWidth: 1100, width: "100%", marginHorizontal: "auto" },
   header: { gap: spacing.xs },
   statsGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
-  statCard: { flex: 1, minWidth: 160 },
+  statCard: { flex: 1, minWidth: 190 },
   statRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   statIcon: { width: 38, height: 38, borderRadius: radius.md, alignItems: "center", justifyContent: "center" },
   searchWrap: { maxWidth: 360 },

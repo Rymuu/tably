@@ -30,6 +30,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:demo": "expo export --platform web",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

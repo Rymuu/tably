@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { View, Pressable, StyleSheet } from "react-native";
-import { Link, usePathname } from "expo-router";
+import { Link, router, usePathname } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import { colors, spacing, radius, Text } from "@tably/shared";
+import { isDemo } from "../lib/demo";
 
 type NavItem = {
   label: string;
@@ -35,8 +36,17 @@ function NavLink({
   const pressableStyle = StyleSheet.flatten([styles.navItem, { backgroundColor: bg }]);
 
   return (
-    <Link href={item.href} asChild onPress={onNavigate}>
+    <Link href={item.href} asChild>
       <Pressable
+        onPress={(event) => {
+          // Changer de page sans la recharger, mais laisser Ctrl/Cmd + clic ouvrir un onglet
+          const click = event as unknown as { ctrlKey?: boolean; metaKey?: boolean };
+          if (!click.ctrlKey && !click.metaKey) {
+            event.preventDefault();
+            router.navigate(item.href);
+          }
+          onNavigate?.();
+        }}
         onHoverIn={() => setHovered(true)}
         onHoverOut={() => setHovered(false)}
         style={pressableStyle}
@@ -70,6 +80,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </View>
 
       <View style={styles.footer}>
+        {isDemo ? (
+          <Text variant="caption" tone="muted" style={styles.demo}>
+            Démo : données inventées, gardées dans ton navigateur.
+          </Text>
+        ) : null}
         <NavLink
           item={{ label: "Design System", href: "/ui", icon: "grid" }}
           active={pathname.startsWith("/ui")}
@@ -114,6 +129,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     borderRadius: radius.md,
   },
+  demo: { paddingHorizontal: spacing.md, paddingBottom: spacing.md },
   footer: {
     borderTopWidth: 1,
     borderTopColor: colors.border,

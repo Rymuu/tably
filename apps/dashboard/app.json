@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "dashboard",
-    "slug": "dashboard",
+    "name": "Tably",
+    "slug": "tably",
     "scheme": "tably",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -23,6 +23,9 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
-    "plugins": ["expo-router"]
+    "plugins": ["expo-router"],
+    "experiments": {
+      "baseUrl": "/tably"
+    }
   }
 }

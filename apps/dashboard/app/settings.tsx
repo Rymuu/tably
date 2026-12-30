@@ -212,7 +212,7 @@ export default function Settings() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
-  content: { gap: spacing["2xl"], maxWidth: 760, minWidth: 560, width: "100%", marginHorizontal: "auto" },
+  content: { gap: spacing["2xl"], maxWidth: 760, width: "100%", marginHorizontal: "auto" },
   header: { gap: spacing.xs },
   dirtyBanner: { flexDirection: "row", alignItems: "center", gap: spacing.sm, backgroundColor: colors.warningBg, borderWidth: 1, borderColor: colors.warningBorder, paddingVertical: spacing.md, paddingHorizontal: spacing.lg, borderRadius: radius.md },
   formColumn: { gap: spacing.lg },
@@ -222,10 +222,10 @@ const styles = StyleSheet.create({
   switch: { width: 44, height: 26, borderRadius: radius.full, padding: 3, justifyContent: "center" },
   knob: { width: 20, height: 20, borderRadius: radius.full, backgroundColor: colors.white },
   divider: { height: 1, backgroundColor: colors.border },
-  dayRow: { flexDirection: "row", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm },
+  dayRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: spacing.md, paddingVertical: spacing.sm },
   dayLabel: { width: 90 },
   closedText: { flex: 1 },
-  hoursInputs: { flex: 1, flexDirection: "row", alignItems: "center", gap: spacing.sm },
-  timeInput: { width: 90 },
+  hoursInputs: { flexGrow: 1, flexBasis: 190, flexDirection: "row", alignItems: "center", gap: spacing.sm },
+  timeInput: { width: 80 },
   closedToggle: { paddingVertical: spacing.xs, paddingHorizontal: spacing.md, borderRadius: radius.md },
 });

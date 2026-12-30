@@ -1,0 +1,43 @@
+name: GitHub Pages
+
+# Publie la version de démonstration : le front seul, avec des données
+# d'exemple gardées dans le navigateur (voir apps/dashboard/lib/demo.ts).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install --global pnpm@11.5.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tably/dashboard test
+      - run: pnpm --filter @tably/dashboard build:demo
+        env:
+          EXPO_PUBLIC_DEMO: "1"
+      # Les pages internes (/orders, /menu…) n'ont pas de fichier : GitHub sert 404.html
+      - run: cp apps/dashboard/dist/index.html apps/dashboard/dist/404.html
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/dashboard/dist
+      - id: deployment
+        uses: actions/deploy-pages@v5

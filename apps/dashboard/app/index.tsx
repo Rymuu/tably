@@ -93,7 +93,7 @@ function PopularItemRow({ item }: { item: PopularItemLike }) {
 }
 
 export default function Home() {
-  const { pagePadding } = useResponsive();
+  const { pagePadding, isMobile } = useResponsive();
 
   const ordersQuery = useGetOrders();
   const customersQuery = useGetCustomers();
@@ -168,7 +168,7 @@ export default function Home() {
       {/* Mise en page 2 colonnes : graphiques à gauche, panneaux à droite */}
       <View style={styles.mainGrid}>
         {/* Colonne gauche : graphiques empilés */}
-        <View style={styles.leftCol}>
+        <View style={[styles.leftCol, isMobile ? styles.fullCol : null]}>
           <FadeInView delay={320}>
             <Card elevation="sm" padding="xl">
               <View style={styles.cardHeader}>
@@ -191,7 +191,7 @@ export default function Home() {
         </View>
 
         {/* Colonne droite : plats populaires, indicateurs, dernières commandes */}
-        <View style={styles.rightCol}>
+        <View style={[styles.rightCol, isMobile ? styles.fullCol : null]}>
           <FadeInView delay={360} style={styles.panel}>
             <Text variant="heading">Plats populaires</Text>
             <Card elevation="sm" padding="lg">
@@ -232,7 +232,7 @@ export default function Home() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
-  content: { gap: spacing["2xl"], maxWidth: 1200, minWidth: 680, width: "100%", marginHorizontal: "auto" },
+  content: { gap: spacing["2xl"], maxWidth: 1200, width: "100%", marginHorizontal: "auto" },
   header: { gap: spacing.xs },
   kpiGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.lg },
   kpiCard: { flex: 1, minWidth: 200 },
@@ -242,6 +242,8 @@ const styles = StyleSheet.create({
   mainGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.lg, alignItems: "flex-start" },
   leftCol: { flex: 2, minWidth: 340, gap: spacing.lg },
   rightCol: { flex: 1, minWidth: 300, gap: spacing["2xl"] },
+  // Téléphone : une seule colonne, sur toute la largeur
+  fullCol: { flexGrow: 1, flexShrink: 1, flexBasis: "100%", minWidth: 0 },
   panel: { gap: spacing.md },
   cardHeader: { gap: 2, marginBottom: spacing.lg },
   popularList: { gap: spacing.md },

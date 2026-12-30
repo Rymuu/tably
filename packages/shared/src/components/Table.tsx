@@ -4,6 +4,7 @@ import { Feather } from "@expo/vector-icons";
 import { colors, spacing, radius } from "../theme/tokens";
 import { Text } from "./Text";
 import { Skeleton } from "./Skeleton";
+import { useResponsive } from "../hooks/useResponsive";
 
 export type Column<T> = {
   key: string;
@@ -26,17 +27,53 @@ function alignToFlex(a?: "left" | "right" | "center") {
   return a === "right" ? "flex-end" : a === "center" ? "center" : "flex-start";
 }
 
+function Cell({ children }: { children: ReactNode }) {
+  return typeof children === "string" || typeof children === "number" ? <Text variant="body">{children}</Text> : <>{children}</>;
+}
+
+// Sur téléphone, une ligne devient un petit bloc : première et dernière
+// colonnes en haut, les autres dessous.
+function CompactCells<T>({ row, columns }: { row: T; columns: Column<T>[] }) {
+  const first = columns[0];
+  const last = columns[columns.length - 1];
+  const middle = columns.slice(1, -1);
+  return (
+    <View style={styles.compact}>
+      <View style={styles.compactTop}>
+        <View style={styles.compactMain}><Cell>{first.render(row)}</Cell></View>
+        <Cell>{last.render(row)}</Cell>
+      </View>
+      <View style={styles.compactRest}>
+        {middle.map((col) => {
+          const rendered = col.render(row);
+          // Un nombre seul ne veut rien dire sans le titre de sa colonne
+          const bare = typeof rendered === "number" || (typeof rendered === "string" && /^\d+$/.test(rendered));
+          return bare ? (
+            <Text key={col.key} variant="caption" tone="muted">{col.title} : {rendered}</Text>
+          ) : typeof rendered === "string" ? (
+            <Text key={col.key} variant="caption" tone="muted">{rendered}</Text>
+          ) : (
+            <View key={col.key}>{rendered}</View>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
 // Une ligne du tableau, avec gestion du hover (affordance de cliquabilité).
 function TableRow<T>({
   row,
   columns,
   onPress,
   isLast,
+  compact,
 }: {
   row: T;
   columns: Column<T>[];
   onPress?: (row: T) => void;
   isLast: boolean;
+  compact: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
   const clickable = !!onPress;
@@ -49,18 +86,15 @@ function TableRow<T>({
         clickable && hovered ? styles.rowHovered : null,
       ]}
     >
-      {columns.map((col) => {
-        const rendered = col.render(row);
-        return (
+      {compact ? (
+        <CompactCells row={row} columns={columns} />
+      ) : (
+        columns.map((col) => (
           <View key={col.key} style={{ flex: col.flex ?? 1, alignItems: alignToFlex(col.align) }}>
-            {typeof rendered === "string" || typeof rendered === "number" ? (
-              <Text variant="body">{rendered}</Text>
-            ) : (
-              rendered
-            )}
+            <Cell>{col.render(row)}</Cell>
           </View>
-        );
-      })}
+        ))
+      )}
       {/* Chevron : signale que la ligne est cliquable */}
       {clickable ? (
         <View style={styles.chevron}>
@@ -93,19 +127,22 @@ export function Table<T>({
   onRowPress,
 }: TableProps<T>) {
   const hasChevron = !!onRowPress;
+  const { isMobile } = useResponsive();
   return (
     <View style={styles.container}>
       {/* En-tête */}
-      <View style={styles.headerRow}>
-        {columns.map((col) => (
-          <View key={col.key} style={{ flex: col.flex ?? 1, alignItems: alignToFlex(col.align) }}>
-            <Text variant="caption" tone="muted" weight="semibold">
-              {col.title.toUpperCase()}
-            </Text>
-          </View>
-        ))}
-        {hasChevron ? <View style={styles.chevron} /> : null}
-      </View>
+      {isMobile ? null : (
+        <View style={styles.headerRow}>
+          {columns.map((col) => (
+            <View key={col.key} style={{ flex: col.flex ?? 1, alignItems: alignToFlex(col.align) }}>
+              <Text variant="caption" tone="muted" weight="semibold">
+                {col.title.toUpperCase()}
+              </Text>
+            </View>
+          ))}
+          {hasChevron ? <View style={styles.chevron} /> : null}
+        </View>
+      )}
 
       {/* Corps */}
       {loading ? (
@@ -131,6 +168,7 @@ export function Table<T>({
             columns={columns}
             onPress={onRowPress}
             isLast={i === data.length - 1}
+            compact={isMobile}
           />
         ))
       )}
@@ -163,6 +201,10 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: colors.border,
   },
+  compact: { flex: 1, gap: spacing.xs },
+  compactTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: spacing.md },
+  compactMain: { flex: 1 },
+  compactRest: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", columnGap: spacing.md, rowGap: spacing.xs },
   rowLast: { borderBottomWidth: 0 },
   rowHovered: { backgroundColor: colors.surfaceAlt },
   // cursor: pointer pour le web (ignoré sur natif)

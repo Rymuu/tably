@@ -208,12 +208,12 @@ export default function Menu() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.background },
-  content: { gap: spacing["2xl"], maxWidth: 1100, minWidth: 680, width: "100%", marginHorizontal: "auto" },
+  content: { gap: spacing["2xl"], maxWidth: 1100, width: "100%", marginHorizontal: "auto" },
   headerRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: spacing.md },
   header: { gap: spacing.xs },
   categoryBlock: { gap: spacing.md },
   itemsGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.lg },
-  itemCard: { width: 260, transitionDuration: "150ms", transform: [{ scale: 1 }] } as object,
+  itemCard: { flexGrow: 1, flexBasis: 260, maxWidth: 360, transitionDuration: "150ms", transform: [{ scale: 1 }] } as object,
   itemCardHovered: { transform: [{ scale: 1.02 }] } as object,
   itemImage: { width: "100%", height: 120, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },
   itemImagePlaceholder: { width: "100%", height: 120, backgroundColor: colors.surfaceAlt, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg },

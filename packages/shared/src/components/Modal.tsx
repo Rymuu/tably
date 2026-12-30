@@ -1,5 +1,5 @@
 import { type ReactNode } from "react";
-import { Modal as RNModal, View, Pressable, StyleSheet } from "react-native";
+import { Modal as RNModal, ScrollView, View, Pressable, StyleSheet } from "react-native";
 import { colors, spacing, radius, shadows } from "../theme/tokens";
 import { Text } from "./Text";
 
@@ -28,7 +28,8 @@ export function Modal({ visible, onClose, title, children, footer }: ModalProps)
               </Pressable>
             </View>
           ) : null}
-          <View style={styles.body}>{children}</View>
+          {/* Le contenu défile si la fenêtre est plus petite que la modale */}
+          <ScrollView showsVerticalScrollIndicator={false} style={styles.bodyScroll} contentContainerStyle={styles.body}>{children}</ScrollView>
           {footer ? <View style={styles.footer}>{footer}</View> : null}
         </Pressable>
       </Pressable>
@@ -50,6 +51,7 @@ const styles = StyleSheet.create({
     padding: spacing["2xl"],
     width: "100%",
     maxWidth: 480,
+    maxHeight: "100%",
     gap: spacing.lg,
     ...shadows.lg,
   },
@@ -58,9 +60,11 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
   },
+  bodyScroll: { flexShrink: 1 },
   body: { gap: spacing.md },
   footer: {
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "flex-end",
     gap: spacing.sm,
   },
