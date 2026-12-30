@@ -6,13 +6,13 @@ import {
   useGetCustomers,
   useGetMenuItems,
   useGetStatsPopularItems,
-} from "@odyssey/api-client";
+} from "@tably/api-client";
 import {
   colors, spacing, radius,
   Text, Card, Badge, Table, BarChart, DonutChart, useResponsive,
   FadeInView, useCountUp,
   type Column, type BarDatum, type DonutSegment,
-} from "@odyssey/shared";
+} from "@tably/shared";
 import { totalRevenue, completionRate, averageBasket } from "../lib/stats";
 
 type OrderLike = { id: string; status: string; totalCents: number; createdAt: string };

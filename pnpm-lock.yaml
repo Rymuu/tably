@@ -20,10 +20,10 @@ importers:
       '@expo/vector-icons':
         specifier: ^15.1.1
         version: 15.1.1(expo-font@56.0.5)(react-native@0.85.3(@babel/core@7.29.7)(@react-native/metro-config@0.85.3(@babel/core@7.29.7))(@types/react@19.2.16)(react@19.2.3))(react@19.2.3)
-      '@odyssey/api-client':
+      '@tably/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
-      '@odyssey/shared':
+      '@tably/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@tanstack/react-query':

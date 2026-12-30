@@ -1,4 +1,4 @@
-# Odyssey — Dashboard d'administration de restaurant
+# Tably — Dashboard d'administration de restaurant
 
 Back-office permettant de visualiser et de **gérer** l'activité d'un restaurant :
 tableau de bord (KPIs, graphiques, plats populaires), commandes (liste, filtres,
@@ -20,8 +20,8 @@ Cloudflare Workers, PostgreSQL via Drizzle, et un client typé généré par Orv
 ## 1. Installation
 
 ```bash
-git clone https://github.com/Rymuu/odyssey-assignment.git
-cd odyssey-assignment
+git clone https://github.com/Rymuu/tably.git
+cd tably
 pnpm install
 ```
 
@@ -95,7 +95,7 @@ régénérer `packages/api-client/src/generated/`.
 ## Structure du projet
 
 ```
-odyssey-assignment/
+tably/
 ├── apps/
 │   └── dashboard/        # Front Expo + React Native Web
 │       ├── app/          # Pages (Home, Orders, CRM, Menu, Settings)

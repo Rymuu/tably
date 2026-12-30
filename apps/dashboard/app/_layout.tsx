@@ -3,7 +3,7 @@ import { View, Pressable, StyleSheet, useWindowDimensions } from "react-native";
 import { Slot } from "expo-router";
 import { Feather } from "@expo/vector-icons";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ToastProvider, colors, spacing, radius, shadows } from "@odyssey/shared";
+import { ToastProvider, colors, spacing, radius, shadows } from "@tably/shared";
 import { Sidebar } from "../components/Sidebar";
 
 const BREAKPOINT = 640;

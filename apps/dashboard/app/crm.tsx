@@ -5,13 +5,13 @@ import { Feather } from "@expo/vector-icons";
 import {
   useGetCustomers,
   useGetCustomersId,
-} from "@odyssey/api-client";
+} from "@tably/api-client";
 import {
   colors, spacing, radius,
   Text, Card, Badge, Table, Modal, Input,
   type Column, useResponsive,
   FadeInView, useCountUp,
-} from "@odyssey/shared";
+} from "@tably/shared";
 
 type CustomerLike = {
   id: string;

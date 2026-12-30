@@ -6,12 +6,12 @@ import {
   usePostMenuItems,
   usePatchMenuItemsId,
   useDeleteMenuItemsId,
-} from "@odyssey/api-client";
+} from "@tably/api-client";
 import {
   colors, spacing, radius,
   Text, Card, Badge, Button, Input, Select, Modal, ConfirmDialog, useToast, useResponsive,
   FadeInView,
-} from "@odyssey/shared";
+} from "@tably/shared";
 
 type CategoryLike = { id: string; name: string };
 type MenuItemLike = {

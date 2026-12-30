@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View, Pressable, StyleSheet } from "react-native";
 import { Link, usePathname } from "expo-router";
 import { Feather } from "@expo/vector-icons";
-import { colors, spacing, radius, Text } from "@odyssey/shared";
+import { colors, spacing, radius, Text } from "@tably/shared";
 
 type NavItem = {
   label: string;
@@ -59,7 +59,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <View style={styles.logoMark}>
           <Feather name="coffee" size={20} color={colors.white} />
         </View>
-        <Text variant="heading" weight="bold">Odyssey</Text>
+        <Text variant="heading" weight="bold">Tably</Text>
       </View>
 
       <View style={styles.nav}>

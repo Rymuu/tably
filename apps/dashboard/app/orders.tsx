@@ -10,13 +10,13 @@ import {
   useGetCustomers,
   useGetMenuItems,
   type UpdateOrderStatusStatus,
-} from "@odyssey/api-client";
+} from "@tably/api-client";
 import {
   colors, spacing, radius,
   Text, Card, Badge, Button, Table, Modal, Select, Input, ConfirmDialog, useToast, useResponsive,
   FadeInView, useCountUp,
   type Column,
-} from "@odyssey/shared";
+} from "@tably/shared";
 import { addToCart, changeQty, cartTotal } from "../lib/cart";
 
 type OrderLike = { id: string; status: string; totalCents: number; createdAt: string; customerId?: string };

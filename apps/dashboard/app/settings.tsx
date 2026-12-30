@@ -4,12 +4,12 @@ import { Feather } from "@expo/vector-icons";
 import {
   useGetSettings,
   usePatchSettings,
-} from "@odyssey/api-client";
+} from "@tably/api-client";
 import {
   colors, spacing, radius,
   Text, Card, Button, Input, useToast, useResponsive,
   FadeInView,
-} from "@odyssey/shared";
+} from "@tably/shared";
 
 type DayHours = { open: string; close: string; closed: boolean };
 type OpeningHours = Record<string, DayHours>;

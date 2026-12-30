@@ -1,11 +1,11 @@
 {
-  "name": "@odyssey/dashboard",
+  "name": "@tably/dashboard",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
-    "@odyssey/api-client": "workspace:*",
-    "@odyssey/shared": "workspace:*",
+    "@tably/api-client": "workspace:*",
+    "@tably/shared": "workspace:*",
     "@tanstack/react-query": "^5.100.14",
     "expo": "~56.0.8",
     "expo-constants": "^56.0.16",

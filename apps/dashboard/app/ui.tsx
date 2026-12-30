@@ -16,7 +16,7 @@ import {
   Table,
   type Column,
   useToast,
-} from "@odyssey/shared";
+} from "@tably/shared";
 
 function Section({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
@@ -94,7 +94,7 @@ export default function UILibrary() {
     <ScrollView style={styles.page} contentContainerStyle={styles.content}>
       <View style={styles.pageHeader}>
         <Text variant="display">Design System</Text>
-        <Text variant="body" tone="muted">Tokens et composants réutilisables — Odyssey.</Text>
+        <Text variant="body" tone="muted">Tokens et composants réutilisables — Tably.</Text>
       </View>
 
       <Section title="Couleurs" description="Palette 60-30-10 : dominante crème, neutres, accent corail.">

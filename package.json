@@ -1,10 +1,10 @@
 {
-  "name": "odyssey-assignment",
+  "name": "tably",
   "private": true,
   "scripts": {
-    "dev:dashboard": "turbo run dev --filter=@odyssey/dashboard",
-    "dev:backend": "turbo run dev --filter=@odyssey/backend",
-    "gen:contract": "pnpm --filter @odyssey/backend export:openapi && pnpm --filter @odyssey/api-client gen",
+    "dev:dashboard": "turbo run dev --filter=@tably/dashboard",
+    "dev:backend": "turbo run dev --filter=@tably/backend",
+    "gen:contract": "pnpm --filter @tably/backend export:openapi && pnpm --filter @tably/api-client gen",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test"

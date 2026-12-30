@@ -1,7 +1,7 @@
 import { defineConfig } from "orval";
 
 export default defineConfig({
-  odyssey: {
+  tably: {
     input: "./openapi.json",
     output: {
       mode: "tags-split",

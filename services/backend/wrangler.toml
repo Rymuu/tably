@@ -1,4 +1,4 @@
-name = "odyssey-backend"
+name = "tably-backend"
 main = "src/index.ts"
 compatibility_date = "2026-06-01"
 compatibility_flags = ["nodejs_compat"]

@@ -34,7 +34,7 @@ app.route("/stats", statsRouter);
 
 app.doc("/openapi.json", {
   openapi: "3.0.0",
-  info: { title: "Odyssey Restaurant API", version: "1.0.0" },
+  info: { title: "Tably Restaurant API", version: "1.0.0" },
 });
 
 export default app;

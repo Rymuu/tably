@@ -1,23 +1,23 @@
-# Architecture — Odyssey Dashboard
+# Architecture — Tably Dashboard
 
 Ce document décrit la structure du projet et les choix techniques structurants.
 
 ## Vue d'ensemble
 
-Odyssey est un dashboard d'administration de restaurant : un back-office où l'on
+Tably est un dashboard d'administration de restaurant : un back-office où l'on
 peut visualiser **et agir** sur les données (commandes, menu, clients, réglages).
 
 Le projet est un **monorepo pnpm + Turborepo** organisé en quatre packages :
 
 ```
-odyssey-assignment/
+tably/
 ├── apps/
-│   └── dashboard/        # Front Expo + React Native Web (@odyssey/dashboard)
+│   └── dashboard/        # Front Expo + React Native Web (@tably/dashboard)
 ├── services/
-│   └── backend/          # API Hono sur Cloudflare Workers (@odyssey/backend)
+│   └── backend/          # API Hono sur Cloudflare Workers (@tably/backend)
 └── packages/
-    ├── api-client/       # Client + hooks générés par Orval (@odyssey/api-client)
-    └── shared/           # Design system + helpers partagés (@odyssey/shared)
+    ├── api-client/       # Client + hooks générés par Orval (@tably/api-client)
+    └── shared/           # Design system + helpers partagés (@tably/shared)
 ```
 
 ## La chaîne de types de bout en bout
