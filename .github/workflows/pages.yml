@@ -39,5 +39,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/dashboard/dist
+          # Les icônes sont dans assets/__node_modules/.pnpm, ignoré par défaut
+          include-hidden-files: true
       - id: deployment
         uses: actions/deploy-pages@v5
